@@ -212,4 +212,92 @@ class ProductoModel
             );
         } 
     }
+
+    /*
+        Método: showProducto($id)
+        Descripción: Obtiene los detalles de UN producto, incluido el nombre de su categoría
+        Parámetros:
+            - $id - id del producto
+        Devuelve:
+            - Objeto con los datos del producto, o null si no existe
+    */
+    public function showProducto(int $id): ?object
+    {
+        try {
+
+            $prepare_sql = '
+                SELECT
+                    productos.id,
+                    productos.nombre,
+                    productos.descripcion,
+                    productos.precio,
+                    productos.stock,
+                    categorias.nombre AS categoria,
+                    productos.create_up,
+                    productos.update_up
+                FROM productos
+                INNER JOIN categorias
+                    ON productos.categoria_id = categorias.id
+                WHERE productos.id = ?
+                LIMIT 1
+            ';
+
+            // Obtengo objeto clase mysqli_stmt
+            $stmt = $this->conexion->prepare($prepare_sql);
+
+            // Vincular el parámetro (i = entero)
+            $stmt->bind_param('i', $id);
+
+            $stmt->execute();
+
+            // get_result() devuelve un objeto mysqli_result con las filas encontradas
+            $resultado = $stmt->get_result();
+
+            // fetch_object() devuelve la fila como objeto; si no hay ninguna, devolvemos null
+            return $resultado->fetch_object() ?: null;
+
+        } catch (mysqli_sql_exception $e) {
+
+            throw new Exception(
+                'Error al obtener el producto: ' . $e->getMessage(),
+                (int) $e->getCode(),
+                $e
+            );
+        }
+    }
+
+    /*
+        Método: deleteProducto($id)
+        Descripción: Elimina un producto de la tabla productos
+        Parámetros:
+            - $id - id del producto
+        Devuelve:
+            - true si se ha eliminado el producto, false si no existía
+    */
+    public function deleteProducto(int $id): bool
+    {
+        try {
+
+            $prepare_sql = 'DELETE FROM productos WHERE id = ?';
+
+            // Obtengo objeto clase mysqli_stmt
+            $stmt = $this->conexion->prepare($prepare_sql);
+
+            // Vincular el parámetro (i = entero)
+            $stmt->bind_param('i', $id);
+
+            $stmt->execute();
+
+            // affected_rows indica cuántas filas se han borrado: 1 si existía, 0 si no
+            return $stmt->affected_rows > 0;
+
+        } catch (mysqli_sql_exception $e) {
+
+            throw new Exception(
+                'Error al eliminar el producto: ' . $e->getMessage(),
+                (int) $e->getCode(),
+                $e
+            );
+        }
+    }
 }

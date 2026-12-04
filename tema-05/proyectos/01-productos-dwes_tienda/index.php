@@ -1,9 +1,8 @@
 <?php
 
 /*
-    Controlador: index.php
-    Descripción: Muestra todos los productos
-    
+Controlador: index.php
+Descripción: Muestra todos los productos
 */
 
 declare(strict_types=1);
@@ -18,16 +17,15 @@ require_once 'models/ProductoModel.php';
 $db = new Conexion();
 
 // Cargar el modelo
-
-// Crear un objeto de la clase Producto
+// Crear un objeto de la clase ProductoModel
 // Se le pasa la conexión.
 $productoModel = new ProductoModel($db->getConexion());
 
-// Ejecutamos el método obtenerProductos() de la clase Producto
+// Ejecutamos el método obtenerProductos() de la clase ProductoModel
 // Devuelve un mysqli_result
 $productos = $productoModel->obtenerProductos();
 
-// Carga de la vista 
+// Carga de la vista
 require_once __DIR__ . '/views/index.view.php';
 
 // Cerrar la conexión aunque no es necesario ya que se cerrará automáticamente al finalizar el script

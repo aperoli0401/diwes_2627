@@ -3,14 +3,14 @@
 
 <head>
     <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
-    <title>Tabla de Productos - clase conexion y clase producto</title>
+    <title>Tabla de Productos clase conexion y clase producto</title>
 </head>
 
 <body>
     <div class="container mt-3">
         <!-- cabecera del documento -->
         <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
-
+        
         <!-- mensajes de error, sólo si existe mensaje error -->
         <?php require_once __DIR__ . '/partials/error.partial.php'; ?>
 
@@ -46,16 +46,16 @@
                                 <td><?= $producto->descripcion ?></td>
                                 <td><?= $producto->categoria ?></td>
                                 <td class="text-end"><?= $producto->stock ?></td>
-                                <td class="text-end"><?= number_format($producto->precio, 2, ',', '.') ?> €</td>
+                                <td class="text-end"><?= number_format((float)$producto->precio, 2, ',', '.') ?> €</td>
                                 <td>
                                     <!-- grupo botones -->
                                     <div class="btn-group" role="group" aria-label="Acciones Producto">
-                                    <!-- editar -->
-                                    <a href="edit.php?id=<?= $producto->id ?>" class="btn-outline theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
-                                    <!-- eliminar -->
-                                    <a href="delete.php?id=<?= $producto->id ?>" class="btn-outline theme-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
-                                    <!-- ver -->
-                                    <a href="show.php?id=<?= $producto->id ?>" class="btn-outline theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
+                                        <!-- editar -->
+                                        <a href="edit.php?id=<?= $producto->id ?>" class="btn-outline theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
+                                        <!-- eliminar -->
+                                        <a href="delete.php?id=<?= $producto->id ?>" class="btn-outline theme-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+                                        <!-- ver -->
+                                        <a href="show.php?id=<?= $producto->id ?>" class="btn-outline theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
                                     </div>
                                 </td>
                             </tr>
@@ -73,7 +73,6 @@
 
         <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
         <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
-
     </div>
 </body>
 

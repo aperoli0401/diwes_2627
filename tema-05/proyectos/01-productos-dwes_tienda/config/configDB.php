@@ -1,7 +1,7 @@
 <?php
 
 /*
-    Configuración de la base de datos
+Configuración de la base de datos
 */
 
 define('DB_HOST', 'localhost');

@@ -32,11 +32,8 @@ class Conexion
 
             // Establecer juego de caracteres
             $this->conexion->set_charset('utf8mb4');
-
         } catch (mysqli_sql_exception $e) {
-
             // Capturar errores de conexión
-
             // Lanzar una excepción con un mensaje más amigable
             throw new Exception(
                 'Error al conectar con la base de datos: ' . $e->getMessage(),
