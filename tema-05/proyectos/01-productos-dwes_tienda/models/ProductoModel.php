@@ -274,11 +274,11 @@ class ProductoModel
         Devuelve:
             - true si se ha eliminado el producto, false si no existía
     */
-    public function deleteProducto(int $id): bool
+     public function deleteProducto(int $id): bool
     {
         try {
 
-            $prepare_sql = 'DELETE FROM productos WHERE id = ?';
+            $prepare_sql = 'DELETE FROM productos WHERE id = ? LIMIT 1';
 
             // Obtengo objeto clase mysqli_stmt
             $stmt = $this->conexion->prepare($prepare_sql);
@@ -293,6 +293,7 @@ class ProductoModel
 
         } catch (mysqli_sql_exception $e) {
 
+            // Capturo la excepción de mysqli y la relanzo como Exception
             throw new Exception(
                 'Error al eliminar el producto: ' . $e->getMessage(),
                 (int) $e->getCode(),

@@ -16,40 +16,46 @@ require_once 'class/Conexion.php';
 require_once 'class/Producto.php';
 require_once 'models/ProductoModel.php';
 
-// Obtengo el id del producto de la URL
-// Lo convierto a entero; si no llega ningún id, vale 0
+// Obtengo el id del producto
+// Lo convierto a entero (deleteProducto() exige un int); si no llega ningún id, vale 0
 $id = (int) ($_GET['id'] ?? 0);
 
-// Crear conexión
-$db = new Conexion();
-
-// Cargar el modelo
-// Se le pasa la conexión.
-$productoModel = new ProductoModel($db->getConexion());
-
-// Elimino el producto
-// deleteProducto() devuelve true si se ha borrado una fila y false si no existía
 try {
 
+    // Crear conexión
+    $db = new Conexion();
+
+    // Cargar el modelo
+    $productoModel = new ProductoModel($db->getConexion());
+
+    // Elimino el producto
+    // deleteProducto() devuelve true si se ha borrado y false si no existía
+    // Si el producto está en algún pedido (tabla linea_pedido, ON DELETE RESTRICT),
+    // el modelo lanza una Exception y se va al bloque catch
     if ($productoModel->deleteProducto($id)) {
         $notify = 'Producto eliminado correctamente';
     } else {
         $error = 'El producto que quieres eliminar no existe';
     }
 
+    // Vuelvo a obtener los productos para que el listado ya no incluya el eliminado
+    // Devuelve un mysqli_result
+    $productos = $productoModel->obtenerProductos();
+
+    // Carga de la vista
+    require_once __DIR__ . '/views/index.view.php';
+
 } catch (Exception $e) {
 
-    // Por ejemplo: el producto está en algún pedido (tabla linea_pedido)
-    // y la clave foránea (ON DELETE RESTRICT) impide borrarlo
-    $error = 'No se ha podido eliminar el producto. Es posible que esté incluido en algún pedido.';
+    // Cualquier excepción se muestra en error.view.php
+    // En esa vista tienes disponible el objeto $e
+    require_once __DIR__ . '/views/error.view.php';
+
+} finally {
+
+    // Cierro la conexión, si es que llegó a abrirse
+    // (si fallase new Conexion(), $db no existiría)
+    if (isset($db)) {
+        $db->cerrarConexion();
+    }
 }
-
-// Vuelvo a obtener los productos para que el listado ya no incluya el eliminado
-// Devuelve un mysqli_result
-$productos = $productoModel->obtenerProductos();
-
-// Carga de la vista index.view.php
-require_once __DIR__ . '/views/index.view.php';
-
-// Cerrar la conexión aunque no es necesario ya que se cerrará automáticamente al finalizar el script
-$db->cerrarConexion();
