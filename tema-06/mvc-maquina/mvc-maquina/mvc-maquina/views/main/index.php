@@ -26,7 +26,7 @@
 				<?php require_once("template/partials/cabecera.partial.php") ?>
 			</div>
 			<div class="card-footer">
-				Curso 24/25
+				Curso 26/27
 			</div>
 		</div>
 

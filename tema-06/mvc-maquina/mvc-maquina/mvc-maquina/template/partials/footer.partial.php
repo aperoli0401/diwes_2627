@@ -4,7 +4,7 @@
 
 <footer class="footer mt-auto py-3 fixed-bottom bg-light">
   <div class="container">
-    <span class="text-muted">© 2025 
-        Juan Carlos Moreno - DWES - 2º DAW - Curso 25/26</span>
+    <span class="text-muted">© 2026
+        Alejandro Peralta Oliva - DWES - 2º DAW - Curso 26/27</span>
   </div>
 </footer>
