@@ -8,12 +8,13 @@
 */
 
 // Cargamos librerias
-require_once 'libs/functions.php';
+require_once 'libs/funciones_articulos.php';
 
 // models
+iniciar_sesion();
 
-// negociado 
-$articulos = generar_tabla_articulos();
+// negociado
+$articulos = $_SESSION['articulos'];
 
-// vista 
+// vista
 require_once 'views/index.view.php';

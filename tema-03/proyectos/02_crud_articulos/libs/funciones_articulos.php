@@ -56,28 +56,40 @@ function generar_tabla_articulos()
     return $articulos;
 }
 
+// Arranca la sesión y, solo la primera vez, guarda en ella los artículos iniciales
+function iniciar_sesion()
+{
+    session_start();
+
+    if (!isset($_SESSION['articulos'])) {
+        $_SESSION['articulos'] = generar_tabla_articulos();
+    }
+}
+
 function generar_tabla_categorias()
 {
     return ['Portátil', 'PC sobremesa', 'Componente', 'Pantalla', 'Impresora'];
 }
 
-function get_indice_articulo_por_id(){
+// Devuelve el artículo con el id que llega por la URL, o null si no existe
+function get_indice_articulo_por_id()
+{
     $id = $_GET['id'] ?? null;
-    $articulo_a_editar = null;
-    $categorias = generar_tabla_categorias();
 
     foreach ($_SESSION['articulos'] as $articulo) {
         if ($articulo['id'] == $id) {
-            $articulo_a_editar = $articulo;
-            break;
+            return $articulo;
         }
     }
+
+    return null;
 }
 
 function añadir_articulo()
 {
-    // Generar nuevo ID autoincremental basado en los elementos actuales
-    $nuevo_id = count($_SESSION['articulos']) + 1;
+    // El nuevo id es el mayor que exista + 1 (con count() se repetirían ids al borrar)
+    $ids = array_column($_SESSION['articulos'], 'id');
+    $nuevo_id = empty($ids) ? 1 : max($ids) + 1;
 
     $nuevo_articulo = [
         'id' => $nuevo_id,
@@ -88,7 +100,8 @@ function añadir_articulo()
         'Precio' => (float) $_POST['Precio']
     ];
 
-    return $nuevo_articulo;
+    // Guardamos el artículo en la sesión
+    $_SESSION['articulos'][] = $nuevo_articulo;
 }
 
 
@@ -101,6 +114,21 @@ function modificar_articulo(){
             $articulo['Categoria'] = $_POST['Categoria'];
             $articulo['Unidades'] = (int)$_POST['Unidades'];
             $articulo['Precio'] = (float)$_POST['Precio'];
+            break;
+        }
+    }
+    // Rompemos la referencia del foreach
+    unset($articulo);
+}
+
+// Elimina el artículo cuyo id llega por la URL
+function eliminar_articulo()
+{
+    $id = $_GET['id'] ?? null;
+
+    foreach ($_SESSION['articulos'] as $indice => $articulo) {
+        if ($articulo['id'] == $id) {
+            unset($_SESSION['articulos'][$indice]);
             break;
         }
     }

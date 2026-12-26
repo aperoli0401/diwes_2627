@@ -8,12 +8,13 @@
 */
 
 // Cargamos librerias
-require_once 'libs/functions.php';
+require_once 'libs/funciones_articulos.php';
 
 // models
+iniciar_sesion();
 
-// negociado 
+// negociado
 $categorias = generar_tabla_categorias();
 
-// vista 
+// vista
 require_once 'views/new.view.php';

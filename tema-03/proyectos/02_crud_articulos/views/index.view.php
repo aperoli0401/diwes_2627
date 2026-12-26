@@ -20,13 +20,13 @@
     <div class="container mt-3">
 
         <!-- cabecera de la aplicación -->
-        <header class="bg-primary text-white p-3 mb-3">
+        <header class="bg-primary fg-white p-3 mb-3">
             <i class="bi bi-stack"></i>
             <span class="fs-6">Proyecto 3.2 - CRUD Articulos</span>
         </header>
 
         <!-- contenido principal de la aplicación -->
-        <main>
+        <main class="mb-5 pb-5">
             <div class="content">
                 <nav class="navbar md:navbar-expand bg-1">
                     <div class="container-fluid">
@@ -64,16 +64,14 @@
                                         </div>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link disa bled" aria-disabled="true">Disabled</a>
+                                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
                                     </li>
                                 </ul>
                                 <form class="hstack gap-2" role="search">
                                     <input class="form-control" type="search" placeholder="Search"
                                         aria-label="Search" />
                                     <button class="btn-solid btn-icon theme-secondary" type="submit">
-                                        <svg class="bi" width="16" height="16">
-                                            <use href="#search" />
-                                        </svg>
+                                        <i class="bi bi-search"></i>
                                     </button>
                                 </form>
                             </div>
@@ -98,17 +96,17 @@
                     <?php foreach ($articulos as $articulo): ?>
                         <tr>
                             <td><?= $articulo['id'] ?></td>
-                            <td><?= $articulo['Descripcion'] ?></td>
-                            <td><?= $articulo['Modelo'] ?></td>
-                            <td><?= $articulo['Categoria'] ?></td>
+                            <td><?= htmlspecialchars($articulo['Descripcion']) ?></td>
+                            <td><?= htmlspecialchars($articulo['Modelo']) ?></td>
+                            <td><?= htmlspecialchars($articulo['Categoria']) ?></td>
                             <td><?= $articulo['Unidades'] ?></td>
                             <td><?= $articulo['Precio'] ?></td>
-                            <td>
+                            <td class="text-end">
                                 <!-- Botones de acciones (editar/eliminar) -->
-                                <a href="delete.php?id=<?= $articulo['id'] ?>" class="btn btn-danger btn-sm">
+                                <a href="delete.php?id=<?= $articulo['id'] ?>" class="btn-solid theme-danger btn-sm">
                                     <i class="bi bi-trash"></i>
                                 </a>
-                                <a href="edit.php?id=<?= $articulo['id'] ?>" class="btn btn-primary btn-sm">
+                                <a href="edit.php?id=<?= $articulo['id'] ?>" class="btn-solid theme-primary btn-sm">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                             </td>
@@ -120,9 +118,9 @@
         </main>
 
         <!-- pie de página de la aplicación -->
-        <footer class="footer mt-auto py-3 fixed-bottom bg-light">
+        <footer class="footer mt-auto py-3 fixed-bottom bg-2">
             <div class="container">
-                <span class="text-muted">&copy; 2026
+                <span class="fg-3">&copy; 2026
                     Alejandro Peralta Oliva - DWES - 2º DAW - Curso 26/27
                 </span>
             </div>

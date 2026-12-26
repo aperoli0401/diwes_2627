@@ -20,13 +20,13 @@
     <div class="container mt-3">
 
         <!-- cabecera de la aplicación -->
-        <header class="bg-primary text-white p-3 mb-3">
+        <header class="bg-primary fg-white p-3 mb-3">
             <i class="bi bi-stack"></i>
             <span class="fs-6">Proyecto 3.2 - CRUD Articulos</span>
         </header>
 
         <!-- contenido principal de la aplicación -->
-        <main>
+        <main class="mb-5 pb-5">
             <div class="content">
                 <nav class="navbar md:navbar-expand bg-1">
                     <div class="container-fluid">
@@ -64,16 +64,14 @@
                                         </div>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link disa bled" aria-disabled="true">Disabled</a>
+                                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
                                     </li>
                                 </ul>
                                 <form class="hstack gap-2" role="search">
                                     <input class="form-control" type="search" placeholder="Search"
                                         aria-label="Search" />
                                     <button class="btn-solid btn-icon theme-secondary" type="submit">
-                                        <svg class="bi" width="16" height="16">
-                                            <use href="#search" />
-                                        </svg>
+                                        <i class="bi bi-search"></i>
                                     </button>
                                 </form>
                             </div>
@@ -82,46 +80,35 @@
                 </nav>
             </div>
 
-            <form>
-                <div class="mb-3">
-                    <label for="exampleInputEmail1" class="form-label">Descripción</label>
-                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                </div>
-                <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label">Modelo</label>
-                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                </div>
-                <div class="mb-3">
-                    <div class="form-field">
-                        <label for="fieldSelect" class="form-label">Categorias</label>
-                        <select class="form-control" id="fieldSelect">
-                            <option selected>Elige uno</option>
-                            <option value="1">Portátil</option>
-                            <option value="2">PC sobremesa</option>
-                            <option value="3">Componente</option>
-                            <option value="4">Impresora</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label">Unidades</label>
-                    <input type="number" step="1" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                </div>
-                <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label">Precio</label>
-                    <input type="number" step="0.01" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                </div>
-                <button type="submit" class="btn-solid theme-primary">Añadir</button>
-                <button type="reset" class="btn-solid theme-warning">Borrar</button>
-                <button type="action" class="btn-solid theme-danger" href="index.php">Cancelar</button>
+            <form action="create.php" method="POST">
+                <label class="form-label mt-2" for="Descripcion">Descripción</label>
+                <input class="form-control" type="text" name="Descripcion" id="Descripcion" required>
+
+                <label class="form-label mt-2" for="Modelo">Modelo</label>
+                <input class="form-control" type="text" name="Modelo" id="Modelo" required>
+
+                <label class="form-label mt-2" for="Categoria">Categoría</label>
+                <select class="form-control" name="Categoria" id="Categoria">
+                    <?php foreach ($categorias as $cat): ?>
+                        <option value="<?= $cat ?>"><?= $cat ?></option>
+                    <?php endforeach; ?>
+                </select>
+
+                <label class="form-label mt-2" for="Unidades">Unidades (Stock)</label>
+                <input class="form-control" type="number" min="0" name="Unidades" id="Unidades" required>
+
+                <label class="form-label mt-2" for="Precio">Precio</label>
+                <input class="form-control" type="number" step="0.01" min="0" name="Precio" id="Precio" required>
+
+                <button type="submit" class="btn-solid theme-primary mt-3">Añadir</button>
             </form>
 
         </main>
 
         <!-- pie de página de la aplicación -->
-        <footer class="footer mt-auto py-3 fixed-bottom bg-light">
+        <footer class="footer mt-auto py-3 fixed-bottom bg-2">
             <div class="container">
-                <span class="text-muted">&copy; 2026
+                <span class="fg-3">&copy; 2026
                     Alejandro Peralta Oliva - DWES - 2º DAW - Curso 26/27
                 </span>
             </div>

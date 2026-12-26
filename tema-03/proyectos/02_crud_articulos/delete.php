@@ -8,12 +8,14 @@
 */
 
 // Cargamos librerias
-require_once 'libs/functions.php';
+require_once 'libs/funciones_articulos.php';
 
 // models
+iniciar_sesion();
 
-// negociado 
-$nuevo_articulo = añadir_articulo();
+// negociado
+eliminar_articulo();
 
-// vista 
-require_once 'views/index.view.php';
+// Volvemos al listado
+header('Location: index.php');
+exit;
