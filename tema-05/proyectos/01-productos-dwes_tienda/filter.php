@@ -1,0 +1,33 @@
+<?php
+
+/*
+Controlador: filter.php
+Descripción: Muestra los productos que coinciden con la búsqueda (?expresion=texto)
+*/
+
+declare(strict_types=1);
+
+// Carga configuración de la BD, las clases y el modelo
+require_once 'config/configDB.php';
+require_once 'class/Conexion.php';
+require_once 'class/Producto.php';
+require_once 'models/ProductoModel.php';
+
+try {
+    // Conexión y modelo
+    $db = new Conexion();
+    $productoModel = new ProductoModel($db->getConexion());
+
+    $productos = $productoModel->filtrarProductos(trim($_GET['expresion'] ?? ''));
+
+    require_once __DIR__ . '/views/index.view.php';
+} catch (Exception $e) {
+    // Cualquier error se muestra en la vista de error
+    $error = $e->getMessage();
+    require_once __DIR__ . '/views/error.view.php';
+} finally {
+    // Cerrar la conexión si se llegó a abrir
+    if (isset($db)) {
+        $db->cerrarConexion();
+    }
+}

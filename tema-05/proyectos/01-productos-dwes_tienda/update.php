@@ -2,49 +2,36 @@
 
 /*
 Controlador: update.php
-Descripción: actualiza los detalles de un producto
-Parámetros en URL (método GET):
-    id producto que quiero actualizar
+Descripción: Actualiza un producto (?id=)
 */
 
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
+// Carga configuración de la BD, las clases y el modelo
 require_once 'config/configDB.php';
 require_once 'class/Conexion.php';
 require_once 'class/Producto.php';
 require_once 'models/ProductoModel.php';
+require_once 'libs/validar.php';
 
-// Obtengo el id del producto
-$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
+try {
+    // Conexión y modelo
+    $db = new Conexion();
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Recoger datos del formulario
-$nombre = $_POST['nombre'] ?? null;
-$descripcion = $_POST['descripcion'] ?? null;
-$precio = isset($_POST['precio']) ? (float) $_POST['precio'] : null;
-$stock = isset($_POST['stock']) ? (int) $_POST['stock'] : null;
-$categoria_id = isset($_POST['categoria_id']) ? (int) $_POST['categoria_id'] : null;
+    // Validar y recoger los datos del formulario
+    $producto = validarProducto($_POST);
 
-// Validamos los detalles del formulario
+    $productoModel->updateProducto($producto, (int) ($_GET['id'] ?? 0));
 
-// Creo un objeto de la clase producto a partir de los detalles del formulario
-$producto = new Producto(
-    null,
-    $nombre,
-    $descripcion,
-    $precio,
-    $stock,
-    $categoria_id
-);
-
-// Crear conexión
-$db = new Conexion();
-
-// Cargar el modelo
-$productoModel = new ProductoModel($db->getConexion());
-
-// Actualizo el producto
-$producto = $productoModel->updateProducto($producto, $id);
-
-// Carga de la vista
-require_once __DIR__ . '/views/index.view.php';
+    header('Location: index.php?mensaje=actualizado');
+} catch (Exception $e) {
+    // Cualquier error se muestra en la vista de error
+    $error = $e->getMessage();
+    require_once __DIR__ . '/views/error.view.php';
+} finally {
+    // Cerrar la conexión si se llegó a abrir
+    if (isset($db)) {
+        $db->cerrarConexion();
+    }
+}

@@ -1,8 +1,8 @@
 <!-- pie de página de la aplicación -->
-<footer class="footer mt-auto py-3 fixed-bottom bg-light">
+<footer class="footer mt-auto py-3 fixed-bottom bg-2">
     <div class="container">
-        <span class="text-muted">&copy; 2026
-            Juan Carlos Moreno DWES
+        <span class="fg-3">&copy; 2026
+            Alejandro Peralta Oliva DWES
             2º DAW Curso 26/27
         </span>
     </div>

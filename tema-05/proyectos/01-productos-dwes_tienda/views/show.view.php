@@ -2,48 +2,39 @@
 <html lang="es">
 
 <head>
-    <!-- Cargar HEAD de la página -->
     <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
-    <title>Proyecto 5.1 - Productos - clase mysqli</title>
+    <title>Proyecto 5.1 Productos clase mysqli</title>
 </head>
 
 <body>
-    <!-- capa principal de la aplicación -->
     <div class="container mt-3">
-
-        <!-- cabecera HEADER de la aplicación -->
         <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
 
-        <!-- contenido principal de la aplicación -->
-        <main>
+        <main class="mb-5 pb-5">
             <div class="content">
                 <legend>Detalles del Producto</legend>
-
-                <!-- Formulario sólo de lectura: no tiene action ni botón de envío -->
                 <form>
-                    <!-- id -->
-                    <div class="mb-3">
-                        <label for="id" class="form-label">Id:</label>
-                        <input type="text" class="form-control" id="id" value="<?= $producto->id ?>" readonly>
-                    </div>
+                    <!-- fieldset disabled: todos los campos quedan en solo lectura -->
+                    <fieldset disabled>
                     <!-- nombre -->
                     <div class="mb-3">
                         <label for="nombre" class="form-label">Nombre:</label>
-                        <input type="text" class="form-control" id="nombre" value="<?= $producto->nombre ?>" readonly>
+                        <input type="text" class="form-control" id="nombre" name="nombre" value="<?= htmlspecialchars((string) $producto->nombre) ?>" required>
                     </div>
                     <!-- descripción -->
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>
-                        <input type="text" class="form-control" id="descripcion" value="<?= $producto->descripcion ?>" readonly>
+                        <input type="text" class="form-control" id="descripcion" name="descripcion" value="<?= htmlspecialchars((string) $producto->descripcion) ?>" required>
                     </div>
-                    <!-- categoría -->
-                    <!-- Select bloqueado (disabled): recorre el array $categorias y marca la del producto -->
+                    <!-- Categoria -->
+                    <!-- Genera dinámicamente el select de categorías a partir del array $categorias -->
                     <div class="mb-3">
-                        <label for="categoria" class="form-label">Categoría:</label>
-                        <select class="form-select" id="categoria" disabled>
-                            <?php foreach ($categorias as $categoria) : ?>
+                        <label for="categoria_id" class="form-label">Categoría:</label>
+                        <select class="form-control" id="categoria_id" name="categoria_id" required>
+                            <option value="">Seleccione Categoría ...</option>
+                            <?php foreach ($categorias as $categoria): ?>
                                 <option value="<?= $categoria['id'] ?>" <?= ($producto->categoria_id == $categoria['id']) ? 'selected' : '' ?>>
-                                    <?= $categoria['categoria'] ?>
+                                    <?= htmlspecialchars($categoria['categoria']) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -51,27 +42,21 @@
                     <!-- stock -->
                     <div class="mb-3">
                         <label for="stock" class="form-label">Stock:</label>
-                        <input type="number" class="form-control" id="stock" value="<?= $producto->stock ?>" readonly>
+                        <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" value="<?= $producto->stock ?>" required>
                     </div>
                     <!-- precio -->
                     <div class="mb-3">
                         <label for="precio" class="form-label">Precio:</label>
-                        <input type="number" step="0.01" class="form-control" id="precio" value="<?= $producto->precio ?>" readonly>
+                        <input type="number" min="0" step="0.01" class="form-control" id="precio" name="precio" value="<?= $producto->precio ?>" required>
                     </div>
-                    <br>
-                    <div class="btn-group" role="group">
-                        <a class="btn-solid theme-primary" href="index.php" role="button">Volver</a>
-                    </div>
+                    </fieldset>
+                    <a class="btn-solid theme-primary" href="index.php" role="button">Volver</a>
                 </form>
             </div>
         </main>
 
-        <!-- pie de página de la aplicación -->
         <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
-
-        <!-- js bootstrap básico 6.0 -->
         <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
-
     </div>
 </body>
 

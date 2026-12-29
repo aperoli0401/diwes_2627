@@ -16,9 +16,23 @@
                         <a class="nav-link active" aria-current="page" href="index.php">Listado</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
+                        <a class="nav-link" href="new.php">Nuevo</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Ordenar</button>
+                        <div class="menu">
+                            <a class="menu-item" href="order.php?criterio=id">Id</a>
+                            <a class="menu-item" href="order.php?criterio=nombre">Nombre</a>
+                            <a class="menu-item" href="order.php?criterio=categoria">Categoría</a>
+                            <a class="menu-item" href="order.php?criterio=stock">Stock</a>
+                            <a class="menu-item" href="order.php?criterio=precio">Precio</a>
+                        </div>
                     </li>
                 </ul>
+                <form class="hstack gap-2" role="search" action="filter.php" method="get">
+                    <input class="form-control" type="search" name="expresion" placeholder="Buscar" aria-label="Buscar">
+                    <button class="btn-solid btn-icon theme-secondary" type="submit" title="Buscar"><i class="bi bi-search"></i></button>
+                </form>
             </div>
         </dialog>
     </div>
